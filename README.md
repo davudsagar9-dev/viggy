@@ -1,18 +1,28 @@
-# viggy
+# Viggy 🍔 – Flutter Food Delivery App Demo
 
-A new Flutter project.
+**Viggy** is a modern, responsive **food delivery application** built entirely with Flutter, showcasing real-world features like seamless state management, offline cart persistence, delightful animations, and intuitive UX interactions.
 
-## Getting Started
+### Key Highlights
+- **State Management**: Powered by **Riverpod** (^2.5.1) for clean, scalable reactivity
+- **Offline Support**: **Hive** + **Hive Flutter** for fast, local storage of cart/items
+- **UI/UX Polish**:
+  - **flutter_screenutil** for pixel-perfect responsive design across devices
+  - **Lottie** animations for engaging onboarding/splash/feedback
+  - **slide_to_act** for satisfying "slide to confirm" order actions
+- **Media Handling**: **image_picker** integration for profile/food image uploads
+- **Other Goodies**: Cupertino icons, Material design foundation, and asset-organized structure
 
-This project is a starting point for a Flutter application.
+This project serves as a solid portfolio piece demonstrating production-ready Flutter patterns for on-demand food apps (similar to Swiggy/Zomato clones but lightweight and focused on core UX).
 
-A few resources to get you started if this is your first Flutter project:
+### Tech Stack
+- Flutter (Dart ^3.10+)
+- Riverpod, Hive, Lottie, ScreenUtil, SlideToAct, AudioPlayers,
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# viggy
-# viggy
+### Getting Started
+```bash
+# Clone & install
+git clone https://github.com/davudsagar9-dev/viggy.git
+cd viggy
+flutter pub get
+# Run on device/emulator
+flutter run
