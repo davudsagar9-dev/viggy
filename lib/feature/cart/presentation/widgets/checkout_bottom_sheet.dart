@@ -68,7 +68,7 @@ class CheckoutBottomSheet extends ConsumerWidget {
             ),
             SizedBox(height: 30.h),
             Row(
-              mainAxisAlignment: .spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Subtotal:", style: ts20CFFFW700),
                 Text("\$$productAmountState", style: ts20CFFFW700),
@@ -76,7 +76,7 @@ class CheckoutBottomSheet extends ConsumerWidget {
             ),
             SizedBox(height: 20.h),
             Row(
-              mainAxisAlignment: .spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Delivery Fee:", style: ts20CFFFW700),
                 Text("\$2", style: ts20CFFFW700),
@@ -86,7 +86,7 @@ class CheckoutBottomSheet extends ConsumerWidget {
             DashedDivider(),
             SizedBox(height: 20.h),
             Row(
-              mainAxisAlignment: .spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Total Amount:", style: ts20CFFFW700),
                 Text("\$${productAmountState + 2}", style: ts20CFFFW700),

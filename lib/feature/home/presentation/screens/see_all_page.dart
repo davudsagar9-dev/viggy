@@ -16,7 +16,7 @@ class SeeAllPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedFilter = ref.watch(filterProvider);
     return Scaffold(
-      drawer: CustomDrawer(ref: ref, selectedFilter: selectedFilter),
+      drawer: CustomDrawer(selectedFilter: selectedFilter),
       backgroundColor: color000,
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w),

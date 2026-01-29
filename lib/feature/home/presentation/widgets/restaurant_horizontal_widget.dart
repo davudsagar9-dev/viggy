@@ -12,6 +12,7 @@ class RestaurantHorizontalWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final filteredRestaurants = ref.watch(filteredRestaurantProvider);
+
     return SizedBox(
       height: 250.h,
       child: ListView.separated(
@@ -20,7 +21,9 @@ class RestaurantHorizontalWidget extends ConsumerWidget {
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           final restaurant = filteredRestaurants[index];
-          final isFavourite = ref.watch(favouriteProvider(index));
+          final productId = restaurant["id"]!;
+
+          final isFavourite = ref.watch(favouriteProvider(productId));
           return RestaurantCard(
             index: index,
             restaurant: restaurant,
@@ -32,7 +35,8 @@ class RestaurantHorizontalWidget extends ConsumerWidget {
             time: restaurant["time"]!,
             onTap: () {
               log("hello");
-              ref.read(favouriteProvider(index).notifier).state = !isFavourite;
+              ref.read(favouriteProvider(productId).notifier).state =
+                  !isFavourite;
             },
             favourite: isFavourite,
           );

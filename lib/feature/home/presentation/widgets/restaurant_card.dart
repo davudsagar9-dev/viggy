@@ -100,10 +100,10 @@ class RestaurantCard extends StatelessWidget {
                     vertical: 5.h,
                   ),
                   child: Row(
-                    mainAxisAlignment: .spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
-                        crossAxisAlignment: .start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(label, style: ts20CFFFW700),
                           SizedBox(height: 5.h),

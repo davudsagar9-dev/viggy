@@ -44,7 +44,7 @@ class RestaurantGridWidget extends ConsumerWidget {
               color: color2A2A2A,
             ),
             child: Column(
-              crossAxisAlignment: .start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   height: 200.h,
@@ -62,7 +62,7 @@ class RestaurantGridWidget extends ConsumerWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10.w),
                   child: Column(
-                    crossAxisAlignment: .start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: 10.h),
                       Text(

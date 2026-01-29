@@ -25,7 +25,7 @@ class CartPage extends ConsumerWidget {
           children: [
             SizedBox(height: 50.h),
             Row(
-              mainAxisAlignment: .spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 GlassButton(
                   onTap: () {

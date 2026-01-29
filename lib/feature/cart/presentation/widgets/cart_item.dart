@@ -17,7 +17,7 @@ class CartItemCard extends ConsumerWidget {
     final cart = ref.watch(cartProvider);
     final productCountState = cart[productId]?.quantity ?? 0;
     return Row(
-      crossAxisAlignment: .start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           width: 140.w,

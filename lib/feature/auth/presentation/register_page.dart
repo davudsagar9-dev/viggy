@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:viggy/core/helper/image_picker_helper.dart';
-import 'package:viggy/feature/auth/presentation/login_page.dart';
 import 'package:viggy/feature/home/presentation/provider/home_page_provider.dart';
 import 'package:viggy/feature/auth/presentation/provider/auth_provider.dart';
 import 'package:viggy/feature/home/presentation/screens/main_screen.dart';
-import 'package:viggy/feature/popup/general_popup.dart';
+import 'package:viggy/feature/home/presentation/widgets/custom_textform_field.dart';
+import 'package:viggy/feature/home/presentation/widgets/primary_button.dart';
 import 'package:viggy/utils/app_colors.dart';
 import 'package:viggy/utils/app_validators.dart';
 import '../../../core/services/hive_service.dart';
@@ -25,6 +25,7 @@ class RegisterPage extends ConsumerWidget {
     final nameController = ref.read(registerNameProvider);
     final confirmPasswordController = ref.read(registerConfirmPasswordProvider);
     final profileImage = ref.watch(profileImageProvider);
+    final isLoading = ref.watch(loadingProvider);
     return Form(
       key: formKey,
       child: Scaffold(
@@ -130,19 +131,25 @@ class RegisterPage extends ConsumerWidget {
 
               PrimaryButton(
                 label: 'Register',
+                isLoading: isLoading,
+                isEnabled: isLoading ? false : true,
                 onPressed: () async {
                   if (formKey.currentState!.validate()) {
+                    ref.read(loadingProvider.notifier).state = true;
                     Uint8List? imageBytes;
                     if (profileImage != null) {
                       imageBytes = await profileImage.readAsBytes();
                     }
-                    final success = await HiveService.register(
-                      mobile: mobileController.text.trim(),
-                      password: passwordController.text.trim(),
-                      name: nameController.text.trim(),
-                      imageBytes: imageBytes,
+                    final success = await Future.delayed(
+                      Duration(seconds: 2),
+                      () => HiveService.register(
+                        mobile: mobileController.text.trim(),
+                        password: passwordController.text.trim(),
+                        name: nameController.text.trim(),
+                        imageBytes: imageBytes,
+                      ),
                     );
-
+                    ref.read(loadingProvider.notifier).state = false;
                     if (success) {
                       mobileController.clear();
                       passwordController.clear();

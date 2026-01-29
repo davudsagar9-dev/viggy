@@ -39,3 +39,4 @@ final isObscureProvider = StateProvider<bool>((ref) => true);
 final confirmPasswordObscureProvider = StateProvider<bool>((ref) => true);
 
 final profileImageProvider = StateProvider<File?>((ref) => null);
+final loadingProvider = StateProvider<bool>((ref) => false);

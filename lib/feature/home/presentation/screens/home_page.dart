@@ -69,7 +69,7 @@ class _HomePageState extends ConsumerState<HomePage>
     return SafeArea(
       child: Scaffold(
         backgroundColor: Colors.black,
-        drawer: CustomDrawer(ref: ref, selectedFilter: selectedFilter),
+        drawer: CustomDrawer(selectedFilter: selectedFilter),
         body: Column(
           children: [
             Padding(

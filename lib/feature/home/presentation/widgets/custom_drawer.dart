@@ -7,18 +7,13 @@ import 'package:viggy/utils/app_colors.dart';
 import 'package:viggy/utils/app_data.dart';
 import 'package:viggy/utils/app_text_style.dart';
 
-class CustomDrawer extends StatelessWidget {
-  const CustomDrawer({
-    super.key,
-    required this.ref,
-    required this.selectedFilter,
-  });
+class CustomDrawer extends ConsumerWidget {
+  const CustomDrawer({super.key, required this.selectedFilter});
 
-  final WidgetRef ref;
   final int selectedFilter;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Drawer(
       backgroundColor: color2A2A2A,
       child: SafeArea(
@@ -44,10 +39,14 @@ class CustomDrawer extends StatelessWidget {
                       return GestureDetector(
                         onTap: () {
                           ref.read(filterProvider.notifier).state = index;
-                          ref.read(filterProvider.notifier).state > 4
-                              ? ref.read(categoryProvider.notifier).state = 0
-                              : ref.read(categoryProvider.notifier).state =
-                                    ref.read(filterProvider.notifier).state + 1;
+
+                          if (index >= 3) {
+                            ref.read(categoryProvider.notifier).state = 0;
+                          } else {
+                            ref.read(categoryProvider.notifier).state =
+                                index + 1;
+                          }
+
                           Navigator.pop(context);
                         },
                         child: FilterChip1(
