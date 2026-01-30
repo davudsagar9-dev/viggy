@@ -5,6 +5,7 @@ import 'package:lottie/lottie.dart';
 import 'package:viggy/feature/home/presentation/widgets/glass_button.dart';
 import 'package:viggy/feature/home/presentation/widgets/past_ordered_item.dart';
 import 'package:viggy/feature/home/presentation/provider/home_page_provider.dart';
+import 'package:viggy/feature/order/presentation/provider/order_provider.dart';
 import 'package:viggy/utils/app_colors.dart';
 import 'package:viggy/utils/app_text_style.dart';
 

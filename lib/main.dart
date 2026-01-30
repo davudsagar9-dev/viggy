@@ -3,13 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:viggy/feature/cart/presentation/model/cart_item_model.dart';
+import 'package:viggy/feature/order/presentation/model/order_model.dart';
 import 'package:viggy/feature/splash/splash_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
+  Hive.registerAdapter(CartItemAdapter());
+  Hive.registerAdapter(OrderModelAdapter());
   await Hive.openBox('users');
   await Hive.openBox('auth');
+  await Hive.openBox<CartItem>('cartBox');
+  await Hive.openBox<OrderModel>('orderBox');
+
   runApp(ProviderScope(child: const MyApp()));
 }
 

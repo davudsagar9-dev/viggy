@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:viggy/feature/home/presentation/model/order_item_model.dart';
+import 'package:viggy/feature/order/presentation/model/order_model.dart';
 import 'package:viggy/utils/app_colors.dart';
 import 'package:viggy/utils/app_text_style.dart';
 
 class PastOrderedItem extends StatelessWidget {
   const PastOrderedItem({super.key, required this.order});
 
-  final OrderItemModel order;
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {

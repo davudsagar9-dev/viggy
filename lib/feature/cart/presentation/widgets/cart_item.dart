@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:viggy/feature/cart/presentation/model/cart_item_model.dart';
 import 'package:viggy/feature/cart/presentation/provider/cart_provider.dart';
-import 'package:viggy/feature/home/presentation/model/cart_item_model.dart';
 import 'package:viggy/utils/app_colors.dart';
 import 'package:viggy/utils/app_text_style.dart';
 
@@ -92,20 +92,9 @@ class CartItemCard extends ConsumerWidget {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        ref.read(cartProvider.notifier).update((state) {
-                          if (item.quantity <= 1) {
-                            final newState = {...state};
-                            newState.remove(productId);
-                            return newState;
-                          }
-
-                          return {
-                            ...state,
-                            productId: item.copyWith(
-                              quantity: item.quantity - 1,
-                            ),
-                          };
-                        });
+                        ref
+                            .read(cartProvider.notifier)
+                            .decementProductQuantity(productId);
                       },
                       child: CircleAvatar(
                         radius: 10.r,
@@ -118,14 +107,9 @@ class CartItemCard extends ConsumerWidget {
                     Text(productCountState.toString(), style: ts16CFFFW700),
                     GestureDetector(
                       onTap: () {
-                        ref.read(cartProvider.notifier).update((state) {
-                          return {
-                            ...state,
-                            productId: item.copyWith(
-                              quantity: item.quantity + 1,
-                            ),
-                          };
-                        });
+                        ref
+                            .read(cartProvider.notifier)
+                            .incrementProductQuantinty(productId);
                       },
                       child: CircleAvatar(
                         radius: 10.r,

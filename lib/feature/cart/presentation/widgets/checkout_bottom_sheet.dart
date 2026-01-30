@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:slide_to_act/slide_to_act.dart';
+import 'package:viggy/feature/cart/presentation/model/cart_item_model.dart';
 import 'package:viggy/feature/cart/presentation/provider/cart_provider.dart';
-import 'package:viggy/feature/home/presentation/model/cart_item_model.dart';
-import 'package:viggy/feature/home/presentation/model/order_item_model.dart';
 import 'package:viggy/feature/home/presentation/provider/home_page_provider.dart';
+import 'package:viggy/feature/order/presentation/model/order_model.dart';
+import 'package:viggy/feature/order/presentation/provider/order_provider.dart';
 import 'package:viggy/feature/order/presentation/widgets/order_success_sheet.dart';
 import 'package:viggy/feature/home/presentation/widgets/dashed_divider.dart';
 import 'package:viggy/utils/app_colors.dart';
@@ -104,22 +105,9 @@ class CheckoutBottomSheet extends ConsumerWidget {
               sliderButtonIcon: Icon(Icons.arrow_forward_ios, color: color000),
               onSubmit: () async {
                 await Future.delayed(const Duration(seconds: 2));
-                final orderedItems = cart.values
-                    .map(
-                      (e) => OrderItemModel(
-                        name: e.name,
-                        image: e.image,
-                        price: e.price,
-                        quantity: e.quantity,
-                        rating: e.rating,
-                        owner: e.owner,
-                      ),
-                    )
-                    .toList();
-                ref.read(orderProvider.notifier).update((state) {
-                  return [...state, ...orderedItems];
-                });
-                ref.read(cartProvider.notifier).state = {};
+                ref.read(orderProvider.notifier).addOrdersFromCart(cart);
+
+                ref.read(cartProvider.notifier).clear();
 
                 // 2️⃣ Close checkout sheet
                 // ignore: use_build_context_synchronously

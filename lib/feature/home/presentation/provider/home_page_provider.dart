@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:viggy/feature/home/presentation/model/order_item_model.dart';
+import 'package:viggy/feature/cart/presentation/model/cart_item_model.dart';
+import 'package:viggy/feature/order/presentation/model/order_model.dart';
 import 'package:viggy/utils/app_data.dart';
 
 final bottomNavIndexProvider = StateProvider<int>((ref) => 0);
@@ -13,7 +14,7 @@ final isSearchingProvider = Provider<bool>((ref) {
 });
 final filterProvider = StateProvider<int>((ref) => -1);
 
-final orderProvider = StateProvider<List<OrderItemModel>>((ref) => []);
+// final orderProvider = StateProvider<List<OrderModel>>((ref) => []);
 
 final categoryProvider = StateProvider<int>((ref) => 0);
 
